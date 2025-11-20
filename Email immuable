@@ -1,0 +1,20 @@
+final class Courriel {
+    private final String valeur;
+
+    public Courriel(String v) {
+        if (v == null || !v.contains("@")) throw new IllegalArgumentException("Email invalide");
+        valeur = v;
+    }
+
+    public String getValeur() { return valeur; }
+
+    @Override
+    public String toString() { return valeur; }
+}
+
+public class MainApp7 {
+    public static void main(String[] args) {
+        Courriel e = new Courriel("exemple@mail.com");
+        System.out.println(e);
+    }
+}

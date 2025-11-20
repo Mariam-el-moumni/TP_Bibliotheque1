@@ -1,0 +1,36 @@
+class CompteBancaire {
+    private String codeIban;
+    private long soldeCentimes;
+
+    public CompteBancaire(String iban, long soldeInitial) {
+        if (iban == null || iban.isBlank()) throw new IllegalArgumentException("IBAN invalide");
+        if (soldeInitial < 0) throw new IllegalArgumentException("Solde négatif");
+        codeIban = iban;
+        soldeCentimes = soldeInitial;
+    }
+
+    public void deposer(long montant) {
+        if (montant <= 0) throw new IllegalArgumentException("Montant invalide");
+        soldeCentimes += montant;
+    }
+
+    public void retirer(long montant) {
+        if (montant <= 0 || montant > soldeCentimes) throw new IllegalArgumentException("Montant invalide");
+        soldeCentimes -= montant;
+    }
+
+    public long getSoldeCentimes() { return soldeCentimes; }
+
+    public String soldeFormate() {
+        return String.format("%.2f EUR", soldeCentimes / 100.0);
+    }
+}
+
+public class MainApp6 {
+    public static void main(String[] args) {
+        CompteBancaire cb = new CompteBancaire("FR76XXXX", 50000);
+        cb.deposer(2500);
+        cb.retirer(1000);
+        System.out.println(cb.soldeFormate()); // 515.00 EUR
+    }
+}

@@ -1,0 +1,20 @@
+class Point2D {
+    private int x, y;
+
+    public Point2D() { this(0, 0); }
+    public Point2D(int x, int y) { this.x = x; this.y = y; }
+
+    public void deplacer(int dx, int dy) {
+        x += dx; y += dy;
+    }
+
+    public void afficher() { System.out.println("(" + x + "," + y + ")"); }
+}
+
+public class MainApp4 {
+    public static void main(String[] args) {
+        Point2D p = new Point2D();
+        p.deplacer(3, 4);
+        p.afficher(); // (3,4)
+    }
+}

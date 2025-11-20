@@ -1,0 +1,27 @@
+class Utilisateur {
+    private String nom;
+    private String mail;
+
+    public Utilisateur(String nom, String mail) {
+        this.nom = nom;
+        this.mail = mail;
+    }
+
+    @Override
+    public String toString() {
+        return "Utilisateur{nom='" + nom + "', mail='" + mail + "'}";
+    }
+}
+
+public class MainApp3 {
+    public static void main(String[] args) {
+        Utilisateur u1 = new Utilisateur("Alice", "alice@mail.com");
+        Utilisateur u2 = new Utilisateur("Bob", "bob@mail.com");
+
+        System.out.println(u1);
+        System.out.println(u2);
+
+        u2 = u1;
+        System.out.println(u1 == u2); // true : ils pointent sur le même objet
+    }
+}

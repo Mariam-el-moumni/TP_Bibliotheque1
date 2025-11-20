@@ -1,0 +1,28 @@
+import java.util.*;
+
+class PlaylistMusique {
+    private String nom;
+    private List<String> morceaux;
+
+    public PlaylistMusique(String n) {
+        nom = n;
+        morceaux = new ArrayList<>();
+    }
+
+    public void ajouterMorceau(String t) { morceaux.add(t); }
+
+    public int taille() { return morceaux.size(); }
+
+    public List<String> getMorceaux() {
+        return List.copyOf(morceaux); // liste non modifiable
+    }
+}
+
+public class MainApp8 {
+    public static void main(String[] args) {
+        PlaylistMusique pl = new PlaylistMusique("Mes Chansons");
+        pl.ajouterMorceau("Chanson1");
+        pl.ajouterMorceau("Chanson2");
+        System.out.println(pl.getMorceaux());
+    }
+}

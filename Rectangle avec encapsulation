@@ -1,0 +1,29 @@
+class RectEnc {
+    private double largeur;
+    private double hauteur;
+
+    public double getLargeur() { return largeur; }
+    public double getHauteur() { return hauteur; }
+
+    public void setLargeur(double l) {
+        if (l < 0) throw new IllegalArgumentException("Largeur négative !");
+        largeur = l;
+    }
+    public void setHauteur(double h) {
+        if (h < 0) throw new IllegalArgumentException("Hauteur négative !");
+        hauteur = h;
+    }
+
+    public double aire() {
+        return largeur * hauteur;
+    }
+}
+
+public class MainApp2 {
+    public static void main(String[] args) {
+        RectEnc r = new RectEnc();
+        r.setLargeur(4);
+        r.setHauteur(6);
+        System.out.println("Aire = " + r.aire());
+    }
+}

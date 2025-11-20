@@ -1,0 +1,24 @@
+class Temp {
+    private double valeur;
+
+    public Temp(double v) {
+        if (v < -273.15) throw new IllegalArgumentException("Impossible !");
+        valeur = v;
+    }
+
+    public double getValeur() { return valeur; }
+
+    public void setValeur(double v) {
+        if (v < -273.15) throw new IllegalArgumentException("Impossible !");
+        valeur = v;
+    }
+}
+
+public class MainApp5 {
+    public static void main(String[] args) {
+        Temp t1 = new Temp(25);
+        System.out.println(t1.getValeur());
+
+        // Temp t2 = new Temp(-300); // lance une exception
+    }
+}

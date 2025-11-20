@@ -1,0 +1,14 @@
+class GenerateurId {
+    private static long suivant = 1;
+
+    public static synchronized long prochainId() {
+        return suivant++;
+    }
+}
+
+public class MainApp9 {
+    public static void main(String[] args) {
+        System.out.println(GenerateurId.prochainId()); // 1
+        System.out.println(GenerateurId.prochainId()); // 2
+    }
+}
